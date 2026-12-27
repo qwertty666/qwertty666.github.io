@@ -17,34 +17,143 @@
         })();
     </script>
     <style>
+
+        /* ===== 全局样式 ===== */
+        * { box-sizing: border-box; margin: 0; }
+
+        html {
+            background: url('https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0804_ljhxdx') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100%;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: rgba(10, 14, 39, 0.5);
+            color: #e0e0e0;
+            min-height: 100vh;
         }
+
+        /* ===== 液态玻璃导航栏（与主页同尺寸） ===== */
         .nav {
-            background-color: #333;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 30px;
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            margin: 14px auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            border-radius: 28px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.18) 0%,
+                rgba(255, 255, 255, 0.04) 45%,
+                rgba(26, 31, 58, 0.35) 100%
+            );
+
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 10px 34px rgba(0, 0, 0, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 0 24px rgba(255, 255, 255, 0.05);
+
+            transition: box-shadow 0.35s ease, background 0.35s ease;
         }
+
+        .nav::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                120% 90% at 18% 0%,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.08) 35%,
+                transparent 65%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav::after {
+            content: "";
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            bottom: 0;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.35),
+                transparent
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .nav a {
-            color: white;
+            position: relative;
+            z-index: 1;
+            color: rgba(210, 214, 240, 0.85);
             text-decoration: none;
-            margin-right: 20px;
             padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: color 0.25s ease, background 0.25s ease,
+                        box-shadow 0.25s ease, transform 0.25s ease;
         }
+
         .nav a:hover {
-            background-color: #555;
-            border-radius: 5px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+                0 4px 14px rgba(0, 0, 0, 0.18);
+            transform: translateY(-1px);
         }
+
+        .nav a[style*="white"] {
+            color: #ffffff !important;
+            background: rgba(0, 212, 255, 0.14);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                0 0 14px rgba(0, 212, 255, 0.18);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 600px) {
+            .nav {
+                top: 8px;
+                margin: 8px auto;
+                padding: 10px 14px;
+                border-radius: 22px;
+                gap: 2px;
+            }
+            .nav a {
+                font-size: 0.85rem;
+                padding: 6px 10px;
+            }
+        }
+
+        /* ===== 页面其他样式（深色适配） ===== */
         h1 {
-            color: #333;
-            border-left: 5px solid #ff6600;
+            color: #00d4ff;
+            border-left: 5px solid #00d4ff;
             padding-left: 20px;
-            margin-bottom: 16px;
+            margin: 20px 0 16px;
         }
         .form-group {
             margin-bottom: 20px;
@@ -53,65 +162,69 @@
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
-            color: #333;
+            color: #c0c0e0;
         }
         input, textarea {
             width: 100%;
             padding: 10px;
-            border: 1px solid #ddd;
+            border: 1px solid #2a2f4a;
             border-radius: 5px;
             font-size: 16px;
             box-sizing: border-box;
+            background: rgba(255,255,255,0.05);
+            color: #e0e0e0;
         }
         input:focus, textarea:focus {
-            border-color: #ff6600;
+            border-color: #00d4ff;
             outline: none;
-            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.15);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
         }
         button {
-            background-color: #ff6600;
-            color: white;
+            background-color: #00d4ff;
+            color: #0a0e27;
             border: none;
             padding: 12px 24px;
             border-radius: 5px;
             cursor: pointer;
             font-size: 16px;
+            font-weight: bold;
             transition: background 0.2s;
         }
         button:hover {
-            background-color: #e05500;
+            background-color: #33dcff;
         }
         hr {
             margin: 30px 0;
             border: none;
-            border-top: 1px solid #ddd;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
         .footer {
             text-align: center;
-            color: #999;
+            color: #8888aa;
             font-size: 14px;
         }
         .easter-egg {
             text-align: center;
             margin-top: 20px;
             font-size: 14px;
-            color: #999;
+            color: #8888aa;
         }
         .easter-egg a {
-            color: #ff6600;
+            color: #00d4ff;
             text-decoration: none;
         }
         .easter-egg a:hover {
             text-decoration: underline;
         }
         #mainContent {
-            background: #fff;
+            background: rgba(10, 14, 39, 0.75);
             padding: 20px 24px 30px;
             border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.08);
         }
         .page-desc {
-            color: #555;
+            color: #c0c0e0;
             margin-bottom: 24px;
             font-size: 15px;
             line-height: 1.6;
@@ -120,7 +233,7 @@
 </head>
 <body>
 
-    <!-- ===== 导航栏（静态保留） ===== -->
+    <!-- ===== 导航栏 ===== -->
     <div class="nav">
         <a href="/">首页</a>
         <a href="/about.html">关于</a>
@@ -133,14 +246,8 @@
     <!-- ===== 正文由 JS 动态渲染 ===== -->
     <div id="mainContent"></div>
 
-    <!-- ========================================================== -->
-    <!-- ===== 引入外部数据文件 ===== -->
-    <!-- ========================================================== -->
     <script src="contact-data.js"></script>
 
-    <!-- ========================================================== -->
-    <!-- ===== 渲染脚本 ===== -->
-    <!-- ========================================================== -->
     <script>
         (function renderContact() {
             const data = window.contactData;
@@ -153,15 +260,12 @@
 
             let html = '';
 
-            // ---- 1. 标题 ----
             html += `<h1>${data.title || '联系我们'}</h1>`;
 
-            // ---- 2. 描述 ----
             if (data.description) {
                 html += `<p class="page-desc">${data.description}</p>`;
             }
 
-            // ---- 3. 表单 ----
             const form = data.form || {};
             html += `
                 <form action="${form.action || '#'}" method="${form.method || 'POST'}">
@@ -180,17 +284,17 @@
 
                     if (field.type === 'textarea') {
                         html += `
-                            <textarea ${idAttr} name="${field.id || ''}" 
-                                rows="${field.rows || 5}" 
-                                ${placeholderAttr} 
+                            <textarea ${idAttr} name="${field.id || ''}"
+                                rows="${field.rows || 5}"
+                                ${placeholderAttr}
                                 ${requiredAttr}></textarea>
                         `;
                     } else {
                         html += `
-                            <input type="${field.type || 'text'}" 
-                                ${idAttr} 
-                                name="${field.id || ''}" 
-                                ${placeholderAttr} 
+                            <input type="${field.type || 'text'}"
+                                ${idAttr}
+                                name="${field.id || ''}"
+                                ${placeholderAttr}
                                 ${requiredAttr}>
                         `;
                     }
@@ -204,10 +308,8 @@
                 </form>
             `;
 
-            // ---- 4. 分割线 ----
             html += `<hr>`;
 
-            // ---- 5. 页脚版权 ----
             if (data.footer) {
                 html += `<p class="footer">${data.footer}</p>`;
             }
