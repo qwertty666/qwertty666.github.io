@@ -1,22 +1,6 @@
 // publish-data.js
 // 近期发布 - 全部数据列表
 window.publishData = [
-      {
-        type: 'video',
-        title: '青天白日满地红',
-        date: '2026',
-        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
-        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/snaptik_7531091675267992838_v3_bhmrxw',
-        description: '📝 禁止下载并传播！',
-        meta: '视频时长：186秒'
-    },
-     {
-        type: 'article',
-        title: '东鹏控股周K详情',
-        date: '2026',
-        link: '/444.html',
-        summary: '详情……'
-    },
      {
         type: 'article',
         title: '川大附中五楼厕所同性恋不雅事件曝光。',
@@ -27,29 +11,11 @@ window.publishData = [
     // ===== 视频类 =====
     {
         type: 'video',
-        title: ' 《one more gun》',
-        date: '2026',
-        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
-        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/CF4C298E7462E539AE6A6A33022DF595_my21v9',
-        description: '📝 禁止下载并传播！',
-        meta: '视频时长：249秒'
-    },
-    {
-        type: 'video',
-        title: ' 《王茂刚之恋》来自友站——川大附中天堂网。',
-        date: '2026',
-        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
-        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/3BE9B0E04F9D9DC4195DD7B7D96CD930_mc4srs',
-        description: '📝 禁止下载并传播！',
-        meta: '视频时长：151秒'
-    },
-    {
-        type: 'video',
         title: '北京，真正的中华帝都。',
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/v14025g50000dbddec7og65pau5rfaa0_inhst6',
-        description: '北京，展现出新中国富强、繁荣的一面。为中华之崛起而读书！',
+        description: '北京欢迎你。',
         meta: '视频时长：约10秒'
     },
     {
@@ -72,7 +38,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 王茂钢虐待小儿子。',
+        title: '王茂钢虐待小儿子。',
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/C1801A90-B7E8-476E-850C-CD6A1E31CA73_pvayon',
@@ -81,7 +47,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 王子为耍手表。',
+        title: '王子为耍手表。',
         date: '2026 7 19',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/13173D00-4681-4572-8E2E-1AF14371B908_evjulp',
@@ -90,7 +56,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 年轻的良娟。',
+        title: '年轻的良娟。',
         date: 'unknown',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/7697D372-C3FA-44F3-87E1-107FF210798D_dj3jcu',
@@ -99,7 +65,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '企鹅你TM就是个傻B玩意儿',
+        title: '你TM就是个傻B玩意儿',
         date: '20260717',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/62D059BD-0D41-4529-ADD3-39BD482566DF_xdkry2',
@@ -108,7 +74,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 特郎普宣布加入中国共产党！',
+        title: '特郎普宣布加入中国共产党！',
         date: 'unknown',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/02ACCE79-8244-41AA-9794-8A35056E2F86_prbr5e',
@@ -117,7 +83,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 肛毛和陈思同正在进行学术交流',
+        title: '肛毛和陈思同正在进行学术交流',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/49DE0AF2DA15488BDDEAB19B64EED76A_r2dolf',
@@ -126,7 +92,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 认真工作的肛毛太帅了',
+        title: '认真工作的肛毛太帅了',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/copy_077BA151-5B92-455A-BFF9-6A6781A567D0_kczdeh',
@@ -135,7 +101,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 徐小玲给菲巴睿答疑',
+        title: '徐小玲给菲巴睿答疑',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/6CE44308C1B8E949878580F93432960A_k1iupw',
@@ -144,7 +110,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 有趣的数学课',
+        title: '有趣的数学课',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/1B89399E03106A4B070616331FB1A0D8_oclhc9',
@@ -153,7 +119,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 有趣的生物课',
+        title: '有趣的生物课',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/6ABE80FFAB2BD18D05A92CB77F8A7752_jlczke',
@@ -162,7 +128,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 高危拍摄谢良娟上课合集',
+        title: '高危拍摄谢良娟上课合集',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/copy_597DF779-1EA1-4C28-917A-462096ACD746_usr2id',
@@ -171,7 +137,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 黄华不戴眼镜的时候太帅了',
+        title: '黄华不戴眼镜的时候太帅了',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/0AF6D6AA34C015B2E067ABAD582FA1BA_u2dw7i',
@@ -180,7 +146,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 王茂钢东看西看的，不晓得在抓子。',
+        title: '王茂钢东看西看的，不晓得在抓子。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/EA9114BDD3CD1B0D22A5E0F53490E979_jterap',
@@ -189,7 +155,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 王子为的英俊容颜',
+        title: '王子为的英俊容颜',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/ABE8EC28F439A10B46E0BC3F76B7D0CD_cllf2f',
