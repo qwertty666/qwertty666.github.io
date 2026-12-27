@@ -227,15 +227,6 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 肛毛上课与同学们积极互动。（视频找不到了，加载不出来，先别看这个。）',
-        date: '2026-05-07',
-        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
-        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/20260507184606_wejioi',
-        description: '📝 攻击YY的后背。',
-        meta: '📍 拍摄时间：2026-05-07<br>⏱️ 视频时长：约8秒'
-    },
-    {
-        type: 'video',
         title: '🎬 爱情它是个难题，让人目眩神迷~',
         date: '2026-05-04',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
@@ -243,25 +234,7 @@ window.publishData = [
         description: '📝 震惊！十二中学子竟然玩得这么花。',
         meta: '📍 拍摄地点：十二中<br>⏱️ 视频时长：约1分钟<br>📌 更多精彩内容，敬请关注后续报道！'
     },
-
-    // ===== 链接类（内部页面，带预览图） =====
-    {
-        type: 'link',
-        title: '🐣 有趣的小可爱',
-        date: '2026-05-12',
-        link: '/cute.html',
-        description: '📷 图片分享，治愈系小可爱来啦！',
-        image: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr'
-    },
-
     // ===== 文章类（带完整摘要或内容） =====
-    {
-        type: 'article',
-        title: '⚠️ 广东方向专项整治传闻的影响',
-        date: '2026-05-03',
-        link: '/article-guangdong.html',
-        summary: '据业内消息，中国电信集团已向广东电信下发文件，要求针对跨境专线业务进行全面整改。广州地区已率先启动整治行动，大量广东电信入口的IEPL专线可能出现业务中断...'
-    },
     {
         type: 'article',
         title: '“团考成绩迟迟未公布”引争议：网传家长邮件投诉学校管理问题。',
@@ -269,12 +242,6 @@ window.publishData = [
         image: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_1062_z1zglr',
         content: '近日，一张疑似家长向学校管理层发送邮件的截图在网络传播，引发不少网友关注。截图显示，邮件主题为“致川大附中任某东校长”，内容围绕“入团积极分子团考成绩何时公布”展开，并夹杂明显情绪化、带有攻击性的言辞。从截图内容来看，发件人称，希望相关团考结果能够在“下周五之前”公布，并因等待时间过长表达不满。由于措辞激烈，该邮件随后被部分网友转发讨论。事件传播后，不少网友将讨论重点放在两个方面：一方面，有网友认为，如果学校相关考核结果长期未公布，确实容易引发学生及家长焦虑。特别是在涉及评优、入团、升学材料等事项时，时间节点较为敏感，学校应及时做好信息公开与进度说明。另一方面，也有不少网友指出，无论出于何种原因，在正式邮件中使用侮辱性、诅咒性语言并不妥当。部分评论认为，理性沟通更有助于问题解决，过激表达反而可能激化矛盾。',
         subDate: '2026-05-02'
-    },
-    {
-        type: 'article',
-        title: '网络安全新趋势：2026年值得关注的威胁',
-        date: '2026-05-03',
-        summary: 'AI驱动的网络攻击、量子计算威胁、零信任架构普及...'
     },
     {
         type: 'article',
