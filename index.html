@@ -278,7 +278,8 @@
                 min-width: 24px;
             }
         }
-                /* ===== 站点介绍段落 ===== */
+
+        /* ===== 站点介绍段落 ===== */
         .site-intro p {
             font-size: 1.15rem;
             font-style: italic;
@@ -293,6 +294,67 @@
             color: #39FF14;
             margin-top: 20px;
         }
+
+        /* ===== 高考倒计时 ===== */
+        .countdown-wrap {
+            margin: 20px 20px 10px;
+            padding: 22px 26px;
+            background: rgba(10, 14, 39, 0.65);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow:
+                0 8px 30px rgba(0,0,0,0.35),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+        .countdown-title {
+            color: #00d4ff;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .countdown-title span { color: #ffcc00; }
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .countdown-cell {
+            min-width: 76px;
+            padding: 12px 10px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+        .countdown-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #00d4ff;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+        .countdown-label {
+            font-size: 0.78rem;
+            color: #8888aa;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+        .countdown-target {
+            margin-top: 14px;
+            color: #8888aa;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 600px) {
+            .countdown-wrap { margin: 16px 14px 10px; padding: 18px 14px; }
+            .countdown-grid { gap: 10px; }
+            .countdown-cell { min-width: 62px; padding: 10px 8px; }
+            .countdown-num { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -306,6 +368,31 @@
         <a href="/others.html" style="color: white;">其他</a>
     </div>
     <h1>川大附中地狱网</h1>
+
+    <!-- ===== 高考倒计时 ===== -->
+    <div class="countdown-wrap">
+        <div class="countdown-title">距离 <span id="gkYear">2027</span> 年高考还有</div>
+        <div class="countdown-grid">
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cd-days">00</div>
+                <div class="countdown-label">天</div>
+            </div>
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cd-hours">00</div>
+                <div class="countdown-label">时</div>
+            </div>
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cd-mins">00</div>
+                <div class="countdown-label">分</div>
+            </div>
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cd-secs">00</div>
+                <div class="countdown-label">秒</div>
+            </div>
+        </div>
+        <div class="countdown-target" id="cd-target"></div>
+    </div>
+
     <p>原域名在中国大陆受到域名污染，我们改用cdfz.de5.net作为该站域名。</p>
     <p>禁止转载本网站的内容。违规者应承担相应的责任。</p>
     <!-- ===== 公告 ===== -->
@@ -680,6 +767,61 @@
                     statusEl.textContent = '准备就绪';
                 }
             });
+        })();
+    </script>
+
+    <!-- ===== 高考倒计时脚本 ===== -->
+    <script>
+        (function() {
+            // 高考开考时间：每年 6 月 7 日 09:00:00
+            // 高考结束时间：6 月 9 日 18:00:00（用于判断是否进入下一届）
+            function getTarget() {
+                const now = new Date();
+                const year = now.getFullYear();
+                let start = new Date(year, 5, 7, 9, 0, 0);
+                const end = new Date(year, 5, 9, 18, 0, 0);
+                if (now > end) {
+                    start = new Date(year + 1, 5, 7, 9, 0, 0);
+                }
+                return start;
+            }
+
+            const target = getTarget();
+            const targetEl = document.getElementById('cd-target');
+            const yearEl = document.getElementById('gkYear');
+            if (targetEl) {
+                targetEl.textContent = '目标时间：' + target.getFullYear() + ' 年 6 月 7 日 09:00';
+            }
+            if (yearEl) yearEl.textContent = target.getFullYear();
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function update() {
+                const now = new Date();
+                let diff = target - now;
+                if (diff < 0) diff = 0;
+
+                const days = Math.floor(diff / 86400000);
+                diff -= days * 86400000;
+                const hours = Math.floor(diff / 3600000);
+                diff -= hours * 3600000;
+                const mins = Math.floor(diff / 60000);
+                diff -= mins * 60000;
+                const secs = Math.floor(diff / 1000);
+
+                daysEl.textContent = pad(days);
+                hoursEl.textContent = pad(hours);
+                minsEl.textContent = pad(mins);
+                secsEl.textContent = pad(secs);
+            }
+
+            update();
+            setInterval(update, 1000);
         })();
     </script>
 
