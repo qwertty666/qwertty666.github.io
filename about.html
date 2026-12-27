@@ -1,76 +1,187 @@
 <!DOCTYPE html>
 <html>
- <script>
-// 检查登录状态，未登录则跳转回首页
-(function() {
-    const AUTH_KEY = 'site_authenticated';
-    if (sessionStorage.getItem(AUTH_KEY) !== 'true') {
-        window.location.href = '/login.html';
-    }
-})();
-</script>
 <head>
- <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
     <title>HELL OF CDFZ</title>
     <meta charset="utf-8">
+    <script>
+        // 检查登录状态，未登录则跳转回首页
+        (function() {
+            const AUTH_KEY = 'site_authenticated';
+            if (sessionStorage.getItem(AUTH_KEY) !== 'true') {
+                window.location.href = '/login.html';
+            }
+        })();
+    </script>
     <style>
-    body {
-        font-family: 'Segoe UI', Arial, sans-serif;
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 0;
-        background-color: #0a0e27;
-        color: #e0e0e0;
-    }
-    .nav {
-        background: linear-gradient(135deg, #1a1f3a, #0f1322);
-        padding: 18px 30px;
-        position: sticky;
-        top: 0;
-        backdrop-filter: blur(10px);
-    }
-    .nav a {
-        color: #a0a0c0;
-        text-decoration: none;
-        margin-right: 25px;
-        padding: 8px 16px;
-        transition: 0.3s;
-    }
-    .nav a:hover, .nav a[style*="white"] {
-        color: #00d4ff !important;
-    }
-    .container {
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 0 20px;
-    }
-    h1 {
-        color: #00d4ff;
-        border-left: 4px solid #00d4ff;
-        padding-left: 20px;
-    }
-    h2 {
-        color: #00d4ff;
-        margin-top: 30px;
-    }
-    p, li {
-        color: #c0c0e0;
-        line-height: 1.7;
-    }
-    img, video {
-        border-radius: 12px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    }
-    hr {
-        border-color: #2a2f4a;
-    }
-    a {
-        color: #00d4ff;
-    }
-</style>
+
+        /* ===== 全局样式 ===== */
+        * { box-sizing: border-box; margin: 0; }
+
+        html {
+            background: url('https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0804_ljhxdx') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: rgba(10, 14, 39, 0.5);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* ===== 液态玻璃导航栏 ===== */
+        .nav {
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            margin: 14px auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            border-radius: 28px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.18) 0%,
+                rgba(255, 255, 255, 0.04) 45%,
+                rgba(26, 31, 58, 0.35) 100%
+            );
+
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 10px 34px rgba(0, 0, 0, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 0 24px rgba(255, 255, 255, 0.05);
+
+            transition: box-shadow 0.35s ease, background 0.35s ease;
+        }
+
+        .nav::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                120% 90% at 18% 0%,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.08) 35%,
+                transparent 65%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav::after {
+            content: "";
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            bottom: 0;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.35),
+                transparent
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav a {
+            position: relative;
+            z-index: 1;
+            color: rgba(210, 214, 240, 0.85);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: color 0.25s ease, background 0.25s ease,
+                        box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .nav a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+                0 4px 14px rgba(0, 0, 0, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .nav a[style*="white"] {
+            color: #ffffff !important;
+            background: rgba(0, 212, 255, 0.14);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                0 0 14px rgba(0, 212, 255, 0.18);
+        }
+
+        /* ===== 页面其他样式 ===== */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            color: #00d4ff;
+            border-left: 4px solid #00d4ff;
+            padding-left: 20px;
+            margin: 20px 0 10px;
+        }
+        h2 {
+            color: #00d4ff;
+            margin-top: 30px;
+        }
+        p, li {
+            color: #c0c0e0;
+            line-height: 1.7;
+        }
+        img, video {
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            max-width: 100%;
+            height: auto;
+        }
+        hr {
+            border-color: rgba(255,255,255,0.1);
+            margin: 40px 0;
+        }
+        a {
+            color: #00d4ff;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 600px) {
+            .nav {
+                top: 8px;
+                margin: 8px auto;
+                padding: 10px 14px;
+                border-radius: 22px;
+                gap: 2px;
+            }
+            .nav a {
+                font-size: 0.85rem;
+                padding: 6px 10px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -83,16 +194,15 @@
     <a href="/niutijin.html" style="color: white;">QYH专栏</a>
     <a href="/mystery.html" style="color: white;">神秘图片</a>
 </div>
+
 <h1>关于</h1>
-<p>HELL OF CDFZ成立于2026年，致力于提供高效、真实的川大附中新闻资讯。</p>
+<p>川大附中地狱网成立于2026年，致力于提供高效、真实的川大附中新闻资讯。</p>
 <p>我们的团队由网络安全专家、数据分析师和资深媒体人组成，坚持用客观、专业的视角解读世界。</p>
 <p>我们的使命：让信息更透明，让新闻更真实。</p>
-<h2>联系我们(投搞)</h2>
-<p>地址：C.D.,PRC</p>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 30px; margin: 30px 0;">
-    <img src="https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_1558_wd3wxi" 
-         alt="川大附中地狱网" 
-         loading="lazy" 
+    <img src="https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_1558_wd3wxi"
+         alt="川大附中地狱网"
+         loading="lazy"
          style="width: 100%; max-width: 600px; height: auto; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
 </div>
 <hr>
