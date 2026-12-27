@@ -243,6 +243,42 @@ window.publishData = [
         content: '近日，一张疑似家长向学校管理层发送邮件的截图在网络传播，引发不少网友关注。截图显示，邮件主题为“致川大附中任某东校长”，内容围绕“入团积极分子团考成绩何时公布”展开，并夹杂明显情绪化、带有攻击性的言辞。从截图内容来看，发件人称，希望相关团考结果能够在“下周五之前”公布，并因等待时间过长表达不满。由于措辞激烈，该邮件随后被部分网友转发讨论。事件传播后，不少网友将讨论重点放在两个方面：一方面，有网友认为，如果学校相关考核结果长期未公布，确实容易引发学生及家长焦虑。特别是在涉及评优、入团、升学材料等事项时，时间节点较为敏感，学校应及时做好信息公开与进度说明。另一方面，也有不少网友指出，无论出于何种原因，在正式邮件中使用侮辱性、诅咒性语言并不妥当。部分评论认为，理性沟通更有助于问题解决，过激表达反而可能激化矛盾。',
         subDate: '2026-05-02'
     },
+        {
+        title: '🎬 牛蹄筋最新猎奇合集',
+        date: '2026-05-23',
+        type: 'video',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/2A9088F9-6AB9-49AC-B357-D4E741A7318C_tjmvdm',
+        description: '📝 牛蹄筋的日常记录，一起来看看发生了什么有趣的事情～',
+        meta: '📍 拍摄时间：2026-05-23 · ⏱️ 约80秒'
+    },
+    {
+        title: '🎬 准备睡觉觉啰！',
+        date: '2026-05-12',
+        type: 'video',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/E7E5CDBC-8A1B-48D9-9C6F-A236CEE34013_smlj1m',
+        description: '📝 牛蹄筋的日常记录，一起来看看发生了什么有趣的事情～',
+        meta: '📍 拍摄时间：2026-05-12 · ⏱️ 约40秒'
+    },
+    {
+        title: '🎬 牛蹄筋上课耍手表',
+        date: '2026-05-04',
+        type: 'video',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/CC4CECE8C049D201A2985E9441FDEB1E_nx0tzu',
+        description: '📝 牛蹄筋上课耍手表实录，一起来看看发生了什么有趣的事情～',
+        meta: '无语死了'
+    },
+    {
+        title: '🎬 牛蹄筋上课抖动自己的大腿',
+        date: '2026-05-04',
+        type: 'video',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/RPReplay_Final1774963298_l4ispl',
+        description: '📝 牛蹄筋：爽！～',
+        meta: ''
+    } ,
     {
         type: 'article',
         title: '全球观察正式上线！',
