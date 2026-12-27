@@ -3,7 +3,7 @@
 window.mysteryData = {
     // ===== 页面标题和副标题 =====
     title: '神秘图片',
-    subtitle: '温馨提示：境外托管，请耐心等待图片加载。最多2分钟。建议将网址复制到浏览器打开。如图片长时间未加载出，请刷新页面。',
+    subtitle: '温馨提示：由于链路问题，请耐心等待图片加载。最多2分钟。建议将网址复制到浏览器打开。如图片长时间未加载出，请刷新页面。',
 
     // ===== 图片列表（每个卡片） =====
     images: [
@@ -46,6 +46,10 @@ window.mysteryData = {
         {
             src: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0334_m5quxs',
             caption: '肛毛的夜店荣耀。'
+        },
+        {
+            src: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/930A1C81-111D-4C53-ACF0-F326DFA48161_t7wjwo',
+            caption: '王户会见。'
         }
     ],
 
