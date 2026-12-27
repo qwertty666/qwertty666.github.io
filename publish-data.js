@@ -5,7 +5,7 @@ window.publishData = [
         type: 'article',
         title: '川大附中五楼厕所同性恋不雅事件曝光。',
         date: '2026-10-13 20:44',
-        link: '/333.html',
+        link: '/publish/gayth/',
         summary: '震惊！川大附中五楼厕所惊现Gay佬搞基，视频炸裂……'
     },
     // ===== 视频类 =====
