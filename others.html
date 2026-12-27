@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>HELL OF CDFZ</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <script>
+        (function() {
+            const AUTH_KEY = 'site_authenticated';
+            if (sessionStorage.getItem(AUTH_KEY) !== 'true') {
+                window.location.href = '/login.html';
+            }
+        })();
+    </script>
+    <style>
+        /* ===== 全局 ===== */
+        * { box-sizing: border-box; margin: 0; }
+
+        html {
+            background: url('https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0804_ljhxdx') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: rgba(10, 14, 39, 0.5);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* ===== 液态玻璃导航栏 ===== */
+        .nav {
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            margin: 14px auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            border-radius: 28px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.18) 0%,
+                rgba(255, 255, 255, 0.04) 45%,
+                rgba(26, 31, 58, 0.35) 100%
+            );
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 10px 34px rgba(0, 0, 0, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 0 24px rgba(255, 255, 255, 0.05);
+            transition: box-shadow 0.35s ease, background 0.35s ease;
+        }
+        .nav::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                120% 90% at 18% 0%,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.08) 35%,
+                transparent 65%
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+        .nav::after {
+            content: "";
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            bottom: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .nav a {
+            position: relative;
+            z-index: 1;
+            color: rgba(210, 214, 240, 0.85);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: color 0.25s ease, background 0.25s ease,
+                        box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .nav a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+                0 4px 14px rgba(0, 0, 0, 0.18);
+            transform: translateY(-1px);
+        }
+        .nav a.active,
+        .nav a[style*="white"] {
+            color: #ffffff !important;
+            background: rgba(0, 212, 255, 0.14);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                0 0 14px rgba(0, 212, 255, 0.18);
+        }
+        @media (max-width: 600px) {
+            .nav {
+                top: 8px;
+                margin: 8px auto;
+                padding: 10px 14px;
+                border-radius: 22px;
+                gap: 2px;
+            }
+            .nav a {
+                font-size: 0.85rem;
+                padding: 6px 10px;
+            }
+        }
+
+        /* ===== 页面内容 ===== */
+        .page-wrap {
+            padding: 10px 20px 30px;
+        }
+        h1 {
+            color: #00d4ff;
+            border-left: 5px solid #00d4ff;
+            padding-left: 20px;
+            margin: 20px 0 10px;
+            font-size: 1.8rem;
+        }
+        .page-desc {
+            color: #c0c0e0;
+            margin-bottom: 26px;
+            line-height: 1.7;
+        }
+
+        h2 {
+            color: #00d4ff;
+            font-size: 1.15rem;
+            margin: 28px 0 14px;
+            padding-left: 12px;
+            border-left: 3px solid rgba(0, 212, 255, 0.5);
+        }
+
+        /* 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: rgba(10, 14, 39, 0.65);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 20px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .card .card-title {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .card .card-body {
+            color: #c0c0e0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex: 1;
+            min-height: 44px;
+            word-break: break-word;
+        }
+        .card button {
+            background: #00d4ff;
+            color: #0a0e27;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            align-self: flex-start;
+        }
+        .card button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+        }
+
+        /* 幸运色卡 */
+        #colorBox {
+            width: 100%;
+            height: 56px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: background 0.3s;
+            background: #1a1f3a;
+        }
+
+        /* 骰子 */
+        #diceResult {
+            font-size: 2rem;
+            text-align: center;
+            color: #ffcc00;
+            font-weight: 800;
+            letter-spacing: 4px;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 打字机 */
+        #typewriter {
+            min-height: 48px;
+            color: #d8dcf0;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+        #typewriter::after {
+            content: "▍";
+            animation: blink 1s step-end infinite;
+            color: #00d4ff;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* 链接列表 */
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(10, 14, 39, 0.65);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: 0.25s;
+            backdrop-filter: blur(6px);
+        }
+        .link-item:hover {
+            border-color: rgba(0, 212, 255, 0.5);
+            background: rgba(0, 212, 255, 0.08);
+            transform: translateX(4px);
+            color: #ffffff;
+        }
+        .link-item .arrow {
+            color: #00d4ff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .link-item .label {
+            flex: 1;
+            font-size: 0.98rem;
+        }
+        .link-item .tag {
+            font-size: 0.75rem;
+            color: #8888aa;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 2px 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        hr {
+            margin: 34px 0;
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer {
+            text-align: center;
+            color: #8888aa;
+            font-size: 0.9rem;
+            padding-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .page-wrap { padding: 10px 14px 30px; }
+            h1 { font-size: 1.4rem; padding-left: 14px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/about.html">关于</a>
+        <a href="/contact.html">联系我们</a>
+        <a href="/publish.html">近期发布</a>
+        <a href="/mystery.html">神秘图片</a>
+        <a href="/others.html" class="active">其他</a>
+    </div>
+
+    <div class="page-wrap">
+
+        <h1>others</h1>
+        <p class="page-desc">这里放了一些小功能。</p>
+
+        <!-- ===== 有趣的功能 ===== -->
+        <h2>小功能</h2>
+        <div class="grid">
+
+            <!-- 随机一句话 -->
+            <div class="card">
+                <div class="card-title">随机一句话</div>
+                <div class="card-body" id="quoteBox">点下方按钮，随机来一句。</div>
+                <button onclick="randomQuote()">抽一句</button>
+            </div>
+
+            <!-- 今日幸运色 -->
+            <div class="card">
+                <div class="card-title">今日幸运色</div>
+                <div id="colorBox"></div>
+                <div class="card-body" id="colorCode" style="min-height:20px;color:#8888aa;font-size:0.85rem;">点击生成</div>
+                <button onclick="randomColor()">换一个</button>
+            </div>
+
+            <!-- 掷骰子 -->
+            <div class="card">
+                <div class="card-title">掷骰子</div>
+                <div id="diceResult">?</div>
+                <button onclick="rollDice()">掷一次</button>
+            </div>
+
+            <!-- 打字机 -->
+            <div class="card">
+                <div class="card-title">打字机</div>
+                <div class="card-body" id="typewriter"></div>
+            </div>
+
+            <!-- 点击计数器 -->
+            <div class="card">
+                <div class="card-title">点击计数器</div>
+                <div class="card-body" id="clickCountBox">你在本页点击了 0 次</div>
+                <button onclick="addClick()">点我 +1</button>
+            </div>
+
+            <!-- 彩蛋 -->
+            <div class="card">
+                <div class="card-title">隐藏彩蛋</div>
+                <div class="card-body" id="eggBox">连续点击下方按钮 7 次……</div>
+                <button onclick="eggClick()" id="eggBtn">点我</button>
+            </div>
+
+        </div>
+
+        <!-- ===== 快捷链接 ===== -->
+        <h2>快捷链接</h2>
+        <div class="link-list">
+
+            <a class="link-item" href="/game.html">
+                <span class="arrow">→</span>
+                <span class="label">游戏 1</span>
+                <span class="tag">游戏</span>
+            </a>
+
+            <a class="link-item" href="/game2.html">
+                <span class="arrow">→</span>
+                <span class="label">游戏 2</span>
+                <span class="tag">游戏</span>
+            </a>
+
+            <a class="link-item" href="https://pro.zyj.ink/d/qntnp1b3" target="_blank">
+                <span class="arrow">→</span>
+                <span class="label">颜值测试（AI 神经网络引擎分析）</span>
+                <span class="tag">工具</span>
+            </a>
+
+            <a class="link-item" href="https://lesile.de5.net/admin" target="_blank">
+                <span class="arrow">→</span>
+                <span class="label">地狱网特供 VPN 节点</span>
+                <span class="tag">代理</span>
+            </a>
+
+            <a class="link-item" href="https://cdfzheaven.pages.dev" target="_blank">
+                <span class="arrow">→</span>
+                <span class="label">川大附中天堂网</span>
+                <span class="tag">友链</span>
+            </a>
+
+            <a class="link-item" href="/cdfz.apk" download>
+                <span class="arrow">→</span>
+                <span class="label">下载安卓安装包</span>
+                <span class="tag">安装</span>
+            </a>
+
+        </div>
+
+        <hr>
+
+        <p class="footer">© 2026 HELL OF CDFZ</p>
+
+    </div>
+
+    <script>
+        // ===== 随机一句话 =====
+        const quotes = [
+            "今天的作业，明天的眼泪。",
+            "王茂钢的红酒是这所学校唯一的温柔。",
+            "五楼厕所：全校最神秘的结界。",
+            "数学考完，我的人生也考完了。",
+            "午休十分钟，梦里过一生。",
+            "校服不是不好看，是没洗。",
+            "晚自习的窗外，有全世界最美的晚霞。",
+            "王茂钢的声音，比闹钟更恐怖。",
+            "体育课永远是王茂钢抢走的。",
+            "毕业照上，我睁着眼了，但灵魂闭着。"
+        ];
+        function randomQuote() {
+            const box = document.getElementById('quoteBox');
+            box.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        }
+
+        // ===== 今日幸运色 =====
+        function randomColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+            document.getElementById('colorBox').style.background = hex;
+            document.getElementById('colorCode').textContent = hex;
+        }
+
+        // ===== 掷骰子 =====
+        function rollDice() {
+            const el = document.getElementById('diceResult');
+            const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+            const n = Math.floor(Math.random() * 6);
+            el.textContent = faces[n] + ' ' + (n + 1);
+        }
+
+        // ===== 打字机 =====
+        (function typewriterLoop() {
+            const lines = [
+                "欢迎来到地狱网的世界。",
+                "川大附中，再次伟大。",
+                "cdfz.de5.net 牢记回家的路。",
+                "不要忘了本网站及相关内容禁止外传。"
+            ];
+            const el = document.getElementById('typewriter');
+            if (!el) return;
+
+            let lineIdx = 0;
+            let charIdx = 0;
+            let deleting = false;
+
+            function tick() {
+                const current = lines[lineIdx];
+                if (!deleting) {
+                    charIdx++;
+                    el.textContent = current.slice(0, charIdx);
+                    if (charIdx >= current.length) {
+                        deleting = true;
+                        setTimeout(tick, 1800);
+                        return;
+                    }
+                } else {
+                    charIdx--;
+                    el.textContent = current.slice(0, charIdx);
+                    if (charIdx <= 0) {
+                        deleting = false;
+                        lineIdx = (lineIdx + 1) % lines.length;
+                    }
+                }
+                setTimeout(tick, deleting ? 40 : 110);
+            }
+            tick();
+        })();
+
+        // ===== 点击计数器（localStorage 持久化）=====
+        let clickCount = parseInt(localStorage.getItem('others_click_count') || '0', 10);
+        function updateClickBox() {
+            document.getElementById('clickCountBox').textContent = '你在本页点击了 ' + clickCount + ' 次';
+        }
+        function addClick() {
+            clickCount++;
+            localStorage.setItem('others_click_count', clickCount);
+            updateClickBox();
+        }
+        updateClickBox();
+
+        // ===== 隐藏彩蛋 =====
+        let eggCount = 0;
+        function eggClick() {
+            eggCount++;
+            const box = document.getElementById('eggBox');
+            if (eggCount >= 7) {
+                box.textContent = '彩蛋解锁：你发现了秘密！王茂钢在这里！';
+                box.style.color = '#ffcc00';
+                eggCount = 0;
+            } else {
+                box.textContent = '已点击 ' + eggCount + ' / 7 次……';
+            }
+        }
+    </script>
+
+</body>
+</html>
