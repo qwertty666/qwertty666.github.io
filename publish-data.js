@@ -1,12 +1,57 @@
 // publish-data.js
 // 近期发布 - 全部数据列表
 window.publishData = [
+      {
+        type: 'video',
+        title: '川大附中元旦晚会彩排现场花絮曝光。',
+        date: '2026',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/copy_1838C2DB-03AA-43A9-8E42-BD63A9B522C9_wau94p',
+        description: '老师们激情地表演让人热血沸腾。',
+        meta: '视频时长：约180秒'
+    },
+      {
+        type: 'video',
+        title: '这才是真正的有钱人。',
+        date: '2026',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/v1c044g50000dbop7h7og65tcp9ekaag_ekgnwn',
+        description: '有钱人的世界，果然不一样。',
+        meta: '视频时长：约40秒'
+    },
+      {
+        type: 'video',
+        title: '可爱的小猴子。',
+        date: '2026',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/v15044gf0000dbpeocnog65js1eqjva0_gcx1d9',
+        description: '这是一只可爱的小猴子。只是把玩的东西有点奇怪。',
+        meta: '视频时长：约5秒'
+    },
+      {
+        type: 'video',
+        title: '小姐姐锐评自己的感受。',
+        date: '2026',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/v12044gd0000da465g7og65l9ndbn0lg_h8soui',
+        description: '这个小姐姐的锐评一针见血，太精辟了。',
+        meta: '视频时长：约39秒'
+    },
+      {
+        type: 'video',
+        title: '一定要看到最后。',
+        date: '2026',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/RPReplay_Final1641554200_nipdjw',
+        description: '看到最后有惊喜。',
+        meta: '视频时长：约12秒'
+    },
      {
         type: 'article',
         title: '川大附中五楼厕所同性恋不雅事件曝光。',
         date: '2026-10-13 20:44',
         link: '/publish/gayth/',
-        summary: '震惊！川大附中五楼厕所惊现Gay佬搞基，视频炸裂……'
+        summary: '震惊！川大附中五楼厕所惊现gay佬搞基，视频炸裂……'
     },
     // ===== 视频类 =====
     {
@@ -15,7 +60,7 @@ window.publishData = [
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/v14025g50000dbddec7og65pau5rfaa0_inhst6',
-        description: '北京欢迎你。',
+        description: '北京市人民政府。',
         meta: '视频时长：约10秒'
     },
     {
@@ -24,16 +69,16 @@ window.publishData = [
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/v15025gf0000dbg4panog65uq02g1f60_pkbmp3',
-        description: '📝 禁止下载并传播！',
+        description: '这哥们要从中国卷铺盖走人了。',
         meta: '视频时长：约8秒'
     },
      {
         type: 'video',
-        title: '日式肥妹Yakutan',
+        title: '国际部日式肥妹。',
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/A101C381-5E65-4FAD-9167-E110A710CA6F_j6aclv',
-        description: '📝 禁止下载并传播！',
+        description: '你心动了么？',
         meta: '视频时长：约7秒'
     },
     {
@@ -42,7 +87,7 @@ window.publishData = [
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/C1801A90-B7E8-476E-850C-CD6A1E31CA73_pvayon',
-        description: '📝 禁止下载并传播！',
+        description: '想不到王茂钢竟然如此暴力……',
         meta: '📍 拍摄时间：3335<br>⏱️ 视频时长：约15秒'
     },
     {
@@ -51,7 +96,7 @@ window.publishData = [
         date: '2026 7 19',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/13173D00-4681-4572-8E2E-1AF14371B908_evjulp',
-        description: '📝 禁止下载并传播！',
+        description: '王子为耍手表。',
         meta: '📍 拍摄时间：3335<br>⏱️ 视频时长：约5秒'
     },
     {
@@ -60,7 +105,7 @@ window.publishData = [
         date: 'unknown',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/7697D372-C3FA-44F3-87E1-107FF210798D_dj3jcu',
-        description: '📝 禁止下载并传播',
+        description: '此乃倾国倾城者也。',
         meta: '📍 拍摄时间：未知<br>⏱️ 视频时长：约15秒'
     },
     {
@@ -69,7 +114,7 @@ window.publishData = [
         date: '20260717',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/62D059BD-0D41-4529-ADD3-39BD482566DF_xdkry2',
-        description: '📝 禁止下载并传播',
+        description: '此处不针对任何人。不要对号入座。',
         meta: '📍 拍摄时间：未知<br>⏱️ 视频时长：约15秒'
     },
     {
@@ -78,12 +123,12 @@ window.publishData = [
         date: 'unknown',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/02ACCE79-8244-41AA-9794-8A35056E2F86_prbr5e',
-        description: '📝 重磅炸弹，禁止下载并传播！',
+        description: '特朗普都入党了，那还说啥了兄弟？',
         meta: '📍 拍摄时间：3335<br>⏱️ 视频时长：约15秒'
     },
     {
         type: 'video',
-        title: '肛毛和陈思同正在进行学术交流',
+        title: '肛毛和陈思同正在进行学术交流。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/49DE0AF2DA15488BDDEAB19B64EED76A_r2dolf',
@@ -92,7 +137,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '认真工作的肛毛太帅了',
+        title: '认真工作的肛毛太帅了。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/copy_077BA151-5B92-455A-BFF9-6A6781A567D0_kczdeh',
@@ -101,7 +146,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '徐小玲给菲巴睿答疑',
+        title: '徐小玲给菲巴睿答疑。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/6CE44308C1B8E949878580F93432960A_k1iupw',
@@ -110,7 +155,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '有趣的数学课',
+        title: '有趣的数学课。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/1B89399E03106A4B070616331FB1A0D8_oclhc9',
@@ -119,7 +164,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '有趣的生物课',
+        title: '有趣的生物课。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/6ABE80FFAB2BD18D05A92CB77F8A7752_jlczke',
@@ -128,16 +173,16 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '高危拍摄谢良娟上课合集',
+        title: '高危拍摄谢良娟上课合集。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/copy_597DF779-1EA1-4C28-917A-462096ACD746_usr2id',
-        description: '📝 一起来看看发生了什么有趣的事情～',
+        description: '高危操作，请勿模仿。',
         meta: '📍 拍摄时间：2026-05-22<br>⏱️ 视频时长：约120秒'
     },
     {
         type: 'video',
-        title: '黄华不戴眼镜的时候太帅了',
+        title: '黄华不戴眼镜的时候太帅了。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/0AF6D6AA34C015B2E067ABAD582FA1BA_u2dw7i',
@@ -155,7 +200,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '王子为的英俊容颜',
+        title: '王子为的英俊容颜。',
         date: '2026-05-22',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/ABE8EC28F439A10B46E0BC3F76B7D0CD_cllf2f',
@@ -182,7 +227,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 难忘的课间时光。',
+        title: '🎬 难忘的课间时光',
         date: '2026-05-14',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/494A8AFE946DD26534CDB862280120DB_vqwcjh',
@@ -200,7 +245,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 发哥激情地上课。',
+        title: '🎬 发哥激情地上课',
         date: '2026-05-12',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/9F38F422EAE8E8BA8CC82088D14F1F2A_fz1zgt',
@@ -218,7 +263,7 @@ window.publishData = [
     },
     {
         type: 'video',
-        title: '🎬 Lyh上课睡觉。',
+        title: '🎬 Lyh上课睡觉',
         date: '2026-05-12',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
         src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/1C9D4E67034E913A524C8C49D8A63B1D_txpyyl',
