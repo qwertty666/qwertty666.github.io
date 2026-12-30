@@ -12,6 +12,15 @@ window.publishData = [
     },
       {
         type: 'video',
+        title: '中央正在逐步加强网络方面管控。',
+        date: '2026',
+        poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
+        src: 'https://res.cloudinary.com/dc6yzsom9/video/upload/q_auto,f_auto,vc_auto/export_1798199891190_prhkht',
+        description: '兄弟们要小心了。',
+        meta: '视频时长：约130秒'
+    },
+      {
+        type: 'video',
         title: '这才是真正的有钱人。',
         date: '2026',
         poster: 'https://res.cloudinary.com/dc6yzsom9/image/upload/q_auto,f_auto/IMG_0026_p8byzr',
